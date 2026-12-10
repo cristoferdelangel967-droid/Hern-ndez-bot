@@ -6,7 +6,7 @@
 //
 // La personalización incluye:
 //  • diseno   → 1..7 (de diseno.json)
-//  • nombre   → marca que reemplaza a "La Suki Bot" / "Suki Subbots"
+//  • nombre   → marca que reemplaza a "Hrz Bot" / "Hrz Subbots"
 //  • media    → imagen o video (gif) global y/o por menú
 //
 // Los menús no traen texto decorado: entregan su CONTENIDO (secciones e items)
