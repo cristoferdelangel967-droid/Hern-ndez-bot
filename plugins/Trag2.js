@@ -17,7 +17,7 @@
 // - Añade entrada en ./guar_files.json con la ruta del archivo
 //
 // 📂 Lee desde: ./guar2.json   (puedes subir el archivo del otro bot ahí)
-// 📂 Escribe a: ./guar_files.json  (mismo que usa Suki)
+// 📂 Escribe a: ./guar_files.json  (mismo que usa Hrz)
 // 📂 Archivos: ./guar_media/<palabra>/...
 //
 // Uso:
