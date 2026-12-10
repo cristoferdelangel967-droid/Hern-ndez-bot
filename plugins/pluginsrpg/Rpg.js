@@ -11,7 +11,7 @@ const handler = async (msg, { conn, args }) => {
 
   if (args.length < 4) {
     return conn.sendMessage(chatId, {
-      text: `✳️ *Uso correcto:*\n.rpg Nombre Apellido Edad FechaNacimiento\n\n📌 Ejemplo:\n.rpg Makuto Russell 27 19/06/1998`
+      text: `✳️ *Uso correcto:*\n.rpg Nombre Apellido Edad FechaNacimiento\n\n📌 Ejemplo:\n.rpg Makuto Hernandez 27 19/06/1998`
     }, { quoted: msg });
   }
 
@@ -95,7 +95,7 @@ const handler = async (msg, { conn, args }) => {
   db.usuarios.push(usuario);
   fs.writeFileSync(sukirpgPath, JSON.stringify(db, null, 2));
 
-  const texto = `🎉 *¡Bienvenido al RPG de La Suki Bot!*\n\n` +
+  const texto = `🎉 *¡Bienvenido al RPG de Hrz Bot!*\n\n` +
                 `👤 *Nombre:* ${nombre} ${apellido}\n` +
                 `📅 *Edad:* ${edad} años\n` +
                 `🎂 *Fecha de Nacimiento:* ${fechaNacimiento}\n` +
