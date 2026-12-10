@@ -1,4 +1,4 @@
-// Revela foto, video y audio - compatible Baileys ESM/CJS
+// Revela foto, video y audio - fix downloadMediaMessage
 
 const CANAL_JID = "120363412555484914@newsletter";
 const CANAL_NOMBRE = "HRZ BOT";
@@ -6,6 +6,7 @@ const CANAL_NOMBRE = "HRZ BOT";
 const handler = async (msg, ctx = {}) => {
   const { conn } = ctx;
 
+  // wa o conn, lo que tenga el helper
   const wa =
     (ctx.wa && typeof ctx.wa.downloadContentFromMessage === "function")
       ? ctx.wa
@@ -15,8 +16,10 @@ const handler = async (msg, ctx = {}) => {
           ? global.wa
           : null;
 
+  const downloader = conn || wa;
+
   try {
-    if (!wa) {
+    if (!downloader) {
       return await conn.sendMessage(
         msg.key.remoteJid,
         { text: "⚠️ Falta el helper de medios. Reinicia el bot." },
@@ -73,9 +76,33 @@ const handler = async (msg, ctx = {}) => {
 
     await conn.sendMessage(msg.key.remoteJid, { react: { text: "⏳", key: msg.key } });
 
-    const stream = await wa.downloadContentFromMessage(mediaMsg, mediaType);
-    let buf = Buffer.alloc(0);
-    for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
+    // ✅ FIX: Arma un mensaje completo para bajar el medio
+    // downloadMediaMessage es el que sí funciona con viewOnce en Baileys nuevo
+    let buf = null;
+
+    const fakeMsg = {
+      key: msg.message?.extendedTextMessage?.contextInfo?.quotedMessage?.key || msg.key,
+      message: quoted
+    };
+
+    try {
+      // Intento 1: downloadMediaMessage (el bueno para viewOnce)
+      const fn = downloader.downloadMediaMessage || wa?.downloadMediaMessage || conn?.downloadMediaMessage;
+      if (fn) {
+        buf = await fn.call(downloader, fakeMsg);
+      }
+    } catch (e1) {
+      console.log("downloadMediaMessage falló, intento 2:", e1.message);
+    }
+
+    // Intento 2: downloadContentFromMessage clásico
+    if (!buf) {
+      const stream = await wa.downloadContentFromMessage(mediaMsg, mediaType);
+      buf = Buffer.alloc(0);
+      for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
+    }
+
+    if (!buf || !buf.length) throw new Error("Buffer vacío - no se pudo bajar el medio");
 
     const contextInfo = {
       isForwarded: true,
@@ -114,7 +141,7 @@ const handler = async (msg, ctx = {}) => {
     console.error("❌ Error en comando ver:", err);
     await conn.sendMessage(
       msg.key.remoteJid,
-      { text: "❌ *Error:* Hubo un problema al revelar el archivo." },
+      { text: `❌ *Error:* No se pudo revelar.\nMotivo: ${err.message || err}` },
       { quoted: msg }
     );
   }
