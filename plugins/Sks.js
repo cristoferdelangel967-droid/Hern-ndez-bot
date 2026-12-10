@@ -585,7 +585,7 @@ Toca el botón abajo para elegir el efecto que deseas aplicarle a tu sticker.
 🎨 *50 efectos disponibles*
 ⏱️ *Menú activo por 10 minutos*
 
-❦ La Suki Bot ❦
+❦ Hrz Bot ❦
 `.trim()
     : `
 ╭━━━━━━━━━━━━━━━━━━━━╮
@@ -604,7 +604,7 @@ ${listaNumerada}
 💡 El menú queda activo *10 minutos*. Puedes probar varios efectos con la misma imagen.
 
 ━━━━━━━━━━━━━━━━━━━━
-❦ La Hrz Bot ❦
+❦ Hrz Bot ❦
 ━━━━━━━━━━━━━━━━━━━━`.trim();
 
   // ====== Construir secciones del menú dinámicamente ======
