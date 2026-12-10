@@ -63,8 +63,8 @@ const MEDIA_FABRICA = {
 // Cualquier menú sin imagen propia (p. ej. descargas) usa esta
 const MEDIA_FABRICA_DEFECTO = "menu";
 
-export const MARCA_FABRICA_MAIN = "La Suki Bot";
-export const MARCA_FABRICA_SUB = "Suki Subbots";
+export const MARCA_FABRICA_MAIN = "Hrz Bot";
+export const MARCA_FABRICA_SUB = "HRZ Subbots";
 
 // ------------------------------------------------------------
 // Canal oficial: es lo que hace salir el botón "Ver canal" debajo
@@ -72,8 +72,8 @@ export const MARCA_FABRICA_SUB = "Suki Subbots";
 // los subbots y los comandos de descarga también lo llevan.
 // ------------------------------------------------------------
 export const CANAL = {
-  id: "120363266665814365@newsletter",
-  nombre: "👑 LA SUKI BOT 👑"
+  id: "12363412555484914@newsletter ",
+  nombre: "👑 HRZ BOT 👑"
 };
 
 /**
