@@ -68,7 +68,7 @@ La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos
 
 👑 *Comando \`.addowner\` mejorado*
 ➤ Sigue funcionando para agregarte como owner.
-➤ Solo debes usarlo desde el mismo número de Suki.
+➤ Solo debes usarlo desde el mismo número de Hrz.
 ➤ En privado no envía notificación ni mensaje, pero sí funciona correctamente.
 ➤ Puedes citar el mensaje del usuario que quieres agregar como owner o escribir el número directamente.
 
@@ -90,12 +90,12 @@ incluyen botones para una experiencia más rápida y cómoda. ⚡
 
 🧠 Se estarán arreglando y mejorando los comandos de IA que ya no estaban respondiendo correctamente.
 
-🔥 Sigan pendientes, porque vienen más actualizaciones para *La Suki Bot*.
+🔥 Sigan pendientes, porque vienen más actualizaciones para *Hrz Bot*.
 
 ╰━━━━━━━━━━━━━━━━━━━━⬣
 
 ⭐ *Apoya el proyecto*
-No olvides dejar tu estrella en el repositorio oficial de Suki para saber que les gusta el proyecto y seguir trayendo más actualizaciones nuevas. 💖
+No olvides dejar tu estrella en el repositorio oficial de Hrz para saber que les gusta el proyecto y seguir trayendo más actualizaciones nuevas. 💖
 
 🔗 https://github.com/russellxz/LASUKIBOT.git
 
