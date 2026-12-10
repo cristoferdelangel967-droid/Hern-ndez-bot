@@ -1434,7 +1434,7 @@ async function reportTaskResult(taskId, ok, result = {}, error = "") {
     ok,
     result: result || {},
     error: error || "",
-    botName: "La Suki Bot",
+    botName: "HRZ BOT",
     publicUrl: getPublicBaseUrl(),
 
     hashes: keyHashes,
