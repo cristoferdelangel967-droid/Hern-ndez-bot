@@ -51,7 +51,7 @@ const SKY_ULTRA_PLUS_URL = normalizeUrl(
 
 function notificationFooter() {
   return `
-╭━━━〔 🌐 LA SUKI BOT 〕━━━╮
+╭━━━〔 🌐 HRZ BOT 〕━━━╮
 ┃ 💜 Página oficial:
 ┃ ${SUKI_PUBLIC_WEB_URL}
 ┃
@@ -1725,13 +1725,13 @@ async function executeTask(sock, task) {
     await sendGroupNotice(
       sock,
       chatId,
-`╭━━━〔 👋 SUKI SE VA 〕━━━╮
+`╭━━━〔 👋 HRZ SE VA 〕━━━╮
 ┃ 💜 *Gracias por usarme*
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
 Mi dueño me sacó desde el panel web.
 
-Gracias por usar *La Suki Bot*.
+Gracias por usar *Hrz Bot*.
 Bye bye ✨🚀
 
 ${notificationFooter()}`
@@ -2302,13 +2302,13 @@ function startWebServer(sock) {
       await sendGroupNotice(
         currentSock,
         chatId,
-`╭━━━〔 👋 SUKI SE VA 〕━━━╮
+`╭━━━〔 👋 Hrz SE VA 〕━━━╮
 ┃ 💜 *Gracias por usarme*
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
 Mi dueño me sacó desde el panel web.
 
-Gracias por usar *La Suki Bot*.
+Gracias por usar *Hrz Bot*.
 Bye bye ✨🚀
 
 ${notificationFooter()}`
