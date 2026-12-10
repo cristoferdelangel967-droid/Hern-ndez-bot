@@ -18,8 +18,8 @@ Actualmente está en *fase BETA* y *no está disponible al público*.
 📌 Puedes usar el comando ${pref}menu para descubrir mis funciones actuales y futuras.
 
 🎬 Para estar al tanto de noticias, actualizaciones y lanzamientos:
-🔗 *Sigue el canal de Sky Ultra Plus:*  
-https://youtube.com/@skyultraplus?si=4hnO5biMvrUu9JXY
+🔗 *Sigue el canal de HRZ BOT:*  
+https://whatsapp.com/channel/0029VbE5Bgg1t90dxEn8nh2k
 
 ╰────────────────╯
 `.trim();
