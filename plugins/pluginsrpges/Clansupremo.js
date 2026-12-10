@@ -110,7 +110,7 @@ const handler = async (msg, { conn, args }) => {
   const caption =
 `✅ *Clan supremo creado*
 🏷️ Nombre: *${clan.nombre}*
-👑 Líder: La Suki Bot
+👑 Líder: Hrz Bot
 🎚️ Nivel del clan: ${clan.nivelClan}
 🧰 Bodega: 0 créditos
 🎯 Nivel mínimo para unirse: *${nivelMin}*
