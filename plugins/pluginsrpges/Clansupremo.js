@@ -95,7 +95,7 @@ const handler = async (msg, { conn, args }) => {
     // Sin líder humano: lo representa la Suki Bot
     lider: {
       numero: "BOT",
-      nombre: "La Suki Bot",
+      nombre: "Hrz Bot",
       apellido: "",
       nivel: 999
     },
