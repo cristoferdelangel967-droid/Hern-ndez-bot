@@ -1,6 +1,6 @@
 // plugins/trag2.js
 // Convierte un guar.json con estructura DIFERENTE (de otro bot) en archivos físicos
-// compatibles con el sistema actual de Suki (guar_files.json + guar_media/).
+// compatibles con el sistema actual de Hrz (guar_files.json + guar_media/).
 //
 // 📦 Estructura ORIGINAL del archivo a migrar (otro bot):
 // {
