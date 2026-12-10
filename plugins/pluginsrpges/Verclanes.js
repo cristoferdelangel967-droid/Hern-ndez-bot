@@ -42,7 +42,7 @@ const handler = async (msg, { conn }) => {
     const miembrosCount = Array.isArray(supremo.miembros) ? supremo.miembros.length : 0;
     const liderStr = supremo.lider
       ? (supremo.lider.numero === "BOT"
-          ? "La Suki Bot"
+          ? "Hrz Bot"
           : (supremo.lider.numero ? `@${supremo.lider.numero}` : (supremo.lider.nombre || "—")))
       : "—";
 
