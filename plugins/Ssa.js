@@ -137,14 +137,14 @@ function stickerMetadata(msg) {
   const fechaStr = `${fecha.getDate()}/${fecha.getMonth() + 1}/${fecha.getFullYear()} ${fecha.getHours()}:${fecha.getMinutes()}`;
   return {
     packname: `✨ Lo Mandó Hacer: ${senderName}`,
-    author: `🦋Bot Creador: ❦Hrz Bot❦\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
+    author: `🦋Bot Creador: ❦Hrz Bot❦\n🛠️ Desarrollado por: Hernandez XZ 💻\n📅 ${fechaStr}`,
     categories: ["🔊"],
   };
 }
 
 async function addExif(webpBuffer, metadata) {
   const json = {
-    "sticker-pack-id": "suki-3.0",
+    "sticker-pack-id": "Hrz",
     "sticker-pack-name": metadata.packname,
     "sticker-pack-publisher": metadata.author,
     emojis: metadata.categories || [""],
