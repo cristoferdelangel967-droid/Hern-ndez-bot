@@ -1327,7 +1327,7 @@ function buildPanelBody(reason, state = {}, extra = {}) {
   const subbotInfo = buildSubbotInfo();
 
   return {
-    botName: "La Suki Bot",
+    botName: "Hrz Bot",
     publicUrl: getPublicBaseUrl(),
     reason,
     registeredAt: Date.now(),
