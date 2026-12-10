@@ -471,7 +471,7 @@ async function procesarEfecto(conn, job, effectKey, triggerMsg) {
 
     const metadata = {
       packname: `✨ ${efecto.label} — ${senderName}`,
-      author: `🦋 Bot Creador: ❦La Suki Bot❦\n🎨 Efecto: ${efecto.label}\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
+      author: `🦋 Bot Creador: ❦Hrz Bot❦\n🎨 Efecto: ${efecto.label}\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
     };
 
     let webpBuffer;
@@ -604,7 +604,7 @@ ${listaNumerada}
 💡 El menú queda activo *10 minutos*. Puedes probar varios efectos con la misma imagen.
 
 ━━━━━━━━━━━━━━━━━━━━
-❦ La Suki Bot ❦
+❦ La Hrz Bot ❦
 ━━━━━━━━━━━━━━━━━━━━`.trim();
 
   // ====== Construir secciones del menú dinámicamente ======
