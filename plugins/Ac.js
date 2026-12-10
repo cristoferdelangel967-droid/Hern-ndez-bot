@@ -54,7 +54,7 @@ La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos
 ➤ Muestra los paquetes de stickers creados.
 
 ⚙️ *Nuevo comando:* \`.reaccion on / off\`
-➤ Activa o desactiva las respuestas/reacciones automáticas de Suki.
+➤ Activa o desactiva las respuestas/reacciones automáticas de Hrz.
 
 🔘 *Nuevo comando:* \`.botones on / off\`
 ➤ Activa o desactiva los botones en los comandos compatibles.
