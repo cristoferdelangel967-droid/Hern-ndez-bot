@@ -96,7 +96,7 @@ const handler = async (msg, { conn }) => {
     let liderStr = "—";
     if (c.lider) {
       if (c.lider.numero === "BOT") {
-        liderStr = "La Suki Bot";
+        liderStr = "Hrz Bot";
       } else if (c.lider.numero) {
         liderStr = `@${c.lider.numero}`;
         mentions.add(`${c.lider.numero}@s.whatsapp.net`);
