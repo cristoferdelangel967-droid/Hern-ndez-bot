@@ -1,7 +1,7 @@
 // plugins/clansupremo.js
 // Uso: .clansupremo <Nombre del Clan> <nivelMinParaUnirse>
 // Solo owners (según global.isOwner / fromMe / botID).
-// No cobra. Crea el clan "supremo" (único) con banner especial y líder "La Suki Bot".
+// No cobra. Crea el clan "supremo" (único) con banner especial y líder "Hrz Bot".
 
 import fs from 'fs';
 import path from 'path';
