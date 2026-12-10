@@ -64,7 +64,7 @@ La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos
 ╭━━━〔 🛠️ *MEJORAS IMPORTANTES* 〕━━━⬣
 
 🔐 *Mejor manejo de LID y número real*
-➤ Ahora Suki trabaja mejor con usuarios que aparecen como *LID* y también con número real.
+➤ Ahora Hrz trabaja mejor con usuarios que aparecen como *LID* y también con número real.
 
 👑 *Comando \`.addowner\` mejorado*
 ➤ Sigue funcionando para agregarte como owner.
