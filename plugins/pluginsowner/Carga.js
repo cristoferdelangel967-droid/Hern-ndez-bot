@@ -1,60 +1,35 @@
-import fs from 'fs';
-import path from 'path';
-import { exec } from 'child_process';
+import { exec } from "child_process";
 
 const handler = async (msg, { conn }) => {
+  const chat = msg.key.remoteJid;
 
-  const chatId = msg.key.remoteJid;
-  const senderId = (msg.key.participant || msg.key.remoteJid).replace(/[^0-9]/g, "");
-  const isFromMe = msg.key.fromMe;
+  await conn.sendMessage(chat, { text: "⏳ *Actualizando bot... guardando tus cambios...*" }, { quoted: msg });
 
-  const ownerPath = path.resolve("owner.json");
-  const owners = fs.existsSync(ownerPath) ? JSON.parse(fs.readFileSync(ownerPath)) : [];
-  const isOwner = owners.some(([id]) => id === senderId) ||
-    global.isOwner(msg.realJid || msg.key.participant || msg.key.remoteJid) || (!!msg.realLid && global.isOwner(msg.realLid));
+  // ✅ FIX: guarda tus cambios, actualiza, y los regresa
+  // Antes era solo "git pull" y por eso tronaba con "local changes would be overwritten"
+  const cmd = `
+    git fetch origin &&
+    git stash push -u -m "carga-auto" || true &&
+    git pull origin main &&
+    git stash pop || true
+  `;
 
-  if (!isOwner && !isFromMe) {
-    await conn.sendMessage(chatId, {
-      text: "⛔ Este comando es solo para el *Owner*."
+  exec(cmd, async (err, stdout, stderr) => {
+    if (err) {
+      console.error("Error en .carga:", err);
+      return conn.sendMessage(chat, {
+        text: `❌ *Error al actualizar:*\n${stderr || err.message}\n\n*Tip:* Si sigue fallando, usa \`.carga2\` para forzar.`
+      }, { quoted: msg });
+    }
+
+    await conn.sendMessage(chat, {
+      text: `✅ *Actualizado con éxito!*\n\n${stdout.slice(0, 1500)}\n\n🔄 Reiniciando...`
     }, { quoted: msg });
-    return;
-  }
 
-  const lastRestarterFile = "./lastRestarter.json";
-  if (!fs.existsSync(lastRestarterFile)) {
-    fs.writeFileSync(lastRestarterFile, JSON.stringify({ chatId: "" }, null, 2));
-  }
-
-  exec("git pull", async (error, stdout, stderr) => {
-    if (error) {
-      await conn.sendMessage(chatId, {
-        text: `❌ Error al actualizar: ${error.message}`
-      }, { quoted: msg });
-      return;
-    }
-
-    const output = stdout || stderr;
-    if (output.includes("Already up to date")) {
-      await conn.sendMessage(chatId, {
-        text: `✅ *Ya estás usando la última versión.*`
-      }, { quoted: msg });
-    } else {
-      const mensaje = `✅ *Actualización completada:*\n\n${output.trim()}\n\n🔄 Reiniciando el servidor...`;
-
-      await conn.sendMessage(chatId, {
-        react: { text: "🔄", key: msg.key }
-      });
-
-      await conn.sendMessage(chatId, {
-        text: mensaje
-      }, { quoted: msg });
-
-      fs.writeFileSync(lastRestarterFile, JSON.stringify({ chatId }, null, 2));
-
-      setTimeout(() => process.exit(1), 3000);
-    }
+    setTimeout(() => process.exit(0), 1500);
   });
 };
 
-handler.command = ["carga"];
+handler.command = ["carga", "update", "actualizar"];
+handler.owner = true;
 export default handler;
