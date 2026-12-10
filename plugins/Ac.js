@@ -32,9 +32,9 @@ function safeIsOwner(msg) {
 }
 
 const textoActualizacion = `🔥✨ *NUEVA ACTUALIZACIÓN DE SUKI* ✨🔥
-🚀 *Suki Actualización On Fire* 🚀
+🚀 *Hrz Actualización On Fire* 🚀
 
-La nueva actualización de *La Suki Bot* ya está lista con mejoras, comandos nuevos y más funciones para todos ustedes. 💖
+La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos y más funciones para todos ustedes. 💖
 
 ╭━━━〔 🆕 *NOVEDADES* 〕━━━⬣
 
