@@ -12,7 +12,7 @@ const __dirname = __filename.substring(0, __filename.lastIndexOf('/'));
 //    audio / nota de voz / video y el bot lo pega al sticker.
 //  • Imagen con .ssa respondiendo a un audio → se une directo.
 //
-// Basado en "Audio Sticker" de Nimzz, adaptado a La Suki Bot.
+// Basado en "Audio Sticker" de Nimzz, adaptado a Hrz Bot.
 import fs from 'fs';
 import path from 'path';
 import Crypto from 'crypto';
