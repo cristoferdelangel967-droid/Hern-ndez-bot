@@ -12,7 +12,7 @@
 //   }
 // }
 //
-// ✅ Resultado: lo convierte al formato compatible con Suki:
+// ✅ Resultado: lo convierte al formato compatible con Hrz:
 // - Crea archivo físico en ./guar_media/<palabra>/<timestamp>_<rand>.<ext>
 // - Añade entrada en ./guar_files.json con la ruta del archivo
 //
