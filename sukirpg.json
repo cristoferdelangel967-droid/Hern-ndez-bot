@@ -581,14 +581,14 @@
       "id": "CLAN_1766160475556_2191",
       "nombre": "Stars_Suki_rpg",
       "esSupremo": true,
-      "bannerUrl": "https://cdn.russellxz.click/e1749448.jpeg",
+      "bannerUrl": "https://api.orbitxspace.com/cdn/f/6obnkUjpiG.jpg",
       "creadoEn": 1766160475556,
       "nivelClan": 200,
       "minNivelParaUnirse": 100,
       "bodegaCreditos": 0,
       "lider": {
         "numero": "BOT",
-        "nombre": "La Suki Bot",
+        "nombre": "HRZ BOT",
         "apellido": "",
         "nivel": 999
       },
