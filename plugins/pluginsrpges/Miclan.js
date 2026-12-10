@@ -55,7 +55,7 @@ const handler = async (msg, { conn }) => {
 
   const liderStr = clan.lider
     ? (clan.lider.numero === "BOT"
-        ? "La Suki Bot"
+        ? "Hrz Bot"
         : `@${clan.lider.numero}`)
     : "—";
 
