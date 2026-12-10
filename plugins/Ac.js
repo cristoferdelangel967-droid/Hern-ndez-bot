@@ -99,7 +99,7 @@ No olvides dejar tu estrella en el repositorio oficial de Suki para saber que le
 
 🔗 https://github.com/russellxz/LASUKIBOT.git
 
-💜 Gracias por usar *La Suki Bot*.`;
+💜 Gracias por usar *Hrz Bot*.`;
 
 const handler = async (msg, { conn, command }) => {
   const chatId = msg.key.remoteJid;
