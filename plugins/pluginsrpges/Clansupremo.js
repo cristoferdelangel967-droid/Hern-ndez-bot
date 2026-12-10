@@ -92,7 +92,7 @@ const handler = async (msg, { conn, args }) => {
     nivelClan: 200, // nivel inicial para el supremo
     minNivelParaUnirse: nivelMin,
     bodegaCreditos: 0,
-    // Sin líder humano: lo representa la Suki Bot
+    // Sin líder humano: lo representa Hrz Bot
     lider: {
       numero: "BOT",
       nombre: "Hrz Bot",
