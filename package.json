@@ -11,7 +11,7 @@
     "dev": "nodemon index.js",
     "test": "node tests/lid.test.mjs"
   },
-  "author": "Russell",
+  "author": "Hernandez",
   "license": "ISC",
   "engines": { "node": ">=20.0.0" },
   "dependencies": {
