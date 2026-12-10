@@ -31,7 +31,7 @@ function safeIsOwner(msg) {
   }
 }
 
-const textoActualizacion = `🔥✨ *NUEVA ACTUALIZACIÓN DE SUKI* ✨🔥
+const textoActualizacion = `🔥✨ *NUEVA ACTUALIZACIÓN DE HRZ BOT* ✨🔥
 🚀 *Hrz Actualización On Fire* 🚀
 
 La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos y más funciones para todos ustedes. 💖
