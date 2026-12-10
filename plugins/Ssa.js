@@ -137,7 +137,7 @@ function stickerMetadata(msg) {
   const fechaStr = `${fecha.getDate()}/${fecha.getMonth() + 1}/${fecha.getFullYear()} ${fecha.getHours()}:${fecha.getMinutes()}`;
   return {
     packname: `✨ Lo Mandó Hacer: ${senderName}`,
-    author: `🦋Bot Creador: ❦La Suki 3.0 Bot❦\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
+    author: `🦋Bot Creador: ❦Hrz Bot❦\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
     categories: ["🔊"],
   };
 }
