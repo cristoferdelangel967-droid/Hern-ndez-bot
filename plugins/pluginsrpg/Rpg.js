@@ -37,7 +37,7 @@ const handler = async (msg, { conn, args }) => {
     "🐾 Asignando compañero mascota...",
     "💳 Generando tus créditos de bienvenida...",
     "✅ Registro casi completo...",
-    "🎉 ¡Bienvenido al mundo RPG de *La Suki Bot*!"
+    "🎉 ¡Bienvenido al mundo RPG de *Hrz Bot*!"
   ];
 
   let { key } = await conn.sendMessage(chatId, { text: steps[0] }, { quoted: msg });
