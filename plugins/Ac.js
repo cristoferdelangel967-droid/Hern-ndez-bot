@@ -45,7 +45,7 @@ La nueva actualización de *Hrz Bot* ya está lista con mejoras, comandos nuevos
 ➤ Crea y guarda paquetes de stickers personalizados.
 
 📤 *Nuevo comando:* \`.sendsk\`
-➤ Suki envía el paquete de stickers creado.
+➤ Hrz envía el paquete de stickers creado.
 
 🗑️ *Nuevo comando:* \`.delsk\`
 ➤ Elimina stickers dentro de un paquete guardado.
