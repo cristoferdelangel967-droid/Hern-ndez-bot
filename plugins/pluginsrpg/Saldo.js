@@ -29,7 +29,7 @@ const handler = async (msg, { conn }) => {
     });
   }
 
-  const caption = `💳 *TU SALDO EN EL RPG DE LA SUKI BOT* 💳\n\n` +
+  const caption = `💳 *TU SALDO EN EL RPG DE HRZ BOT* 💳\n\n` +
                   `👤 *Bienvenido ${user.nombre} ${user.apellido}*\n\n` +
                   `💸 *Saldo actual:* ${user.creditos} créditos\n` +
                   `🏦 *Saldo guardado:* ${user.guardado} créditos\n\n` +
