@@ -72,7 +72,7 @@ export const MARCA_FABRICA_SUB = "HRZ Subbots";
 // los subbots y los comandos de descarga también lo llevan.
 // ------------------------------------------------------------
 export const CANAL = {
-  id: "12363412555484914@newsletter ",
+  id: "120363412555484914@newsletter",
   nombre: "👑 HRZ BOT 👑"
 };
 
