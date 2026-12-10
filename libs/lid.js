@@ -9,7 +9,7 @@
 // Quien usa nombre de usuario y oculta su número solo llega con LID: con esa persona el
 // bot funciona igual, pero no puede mostrar su número.
 //
-// Cómo trabaja la Suki con esto:
+// Cómo trabaja Hrz con esto:
 //   1) HACIA LOS COMANDOS todo es número real cuando se conoce: el remitente
 //      (msg.key.participant), los miembros del grupo (p.id / p.jid) y las menciones.
 //      Así los comandos que comparan números (owner, admin, listas, ventas) siguen igual.
