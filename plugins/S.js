@@ -83,7 +83,7 @@ const handler = async (msg, { conn, wa }) => {
 
     const metadata = {
       packname: `✨ Lo Mandó Hacer: ${senderName}`,
-      author: `🦋Bot Creador: ❦La Suki 3.0 Bot❦\n🛠️ Desarrollado por: Russell XZ 💻\n📅 ${fechaStr}`,
+      author: `🦋Bot Creador: ❦Hrz Bot❦\n🛠️ Desarrollado por: HERNANDEZ XZ 💻\n📅 ${fechaStr}`,
     };
 
     const outSticker =
