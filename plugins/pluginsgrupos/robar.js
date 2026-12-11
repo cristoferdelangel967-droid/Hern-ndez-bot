@@ -1,5 +1,7 @@
-// .robar - roba sticker y le cambia el nombre de abajo
-// Responde a un sticker con .robar o .robar Pack | Autor
+// .wm - cambia el nombre de abajo del sticker (pack y autor)
+// Responde a un sticker con .wm Pack | Autor
+
+import { Sticker, StickerTypes } from 'wa-sticker-formatter';
 
 const CANAL_JID = "120363412555484914@newsletter";
 const CANAL_NOMBRE = "HRZ BOT";
@@ -7,13 +9,20 @@ const CANAL_NOMBRE = "HRZ BOT";
 const handler = async (msg, { conn, text, usedPrefix, command }) => {
   try {
     const quoted = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-    if (!quoted?.stickerMessage) {
+    const ctxInfo = msg.message?.extendedTextMessage?.contextInfo;
+
+    // Puede ser sticker, foto o video
+    const isSticker = !!quoted?.stickerMessage;
+    const isImage = !!quoted?.imageMessage;
+    const isVideo = !!quoted?.videoMessage;
+
+    if (!isSticker && !isImage && !isVideo) {
       return conn.sendMessage(msg.key.remoteJid, {
-        text: `❌ *Responde a un sticker.*\n\nEjemplo:\n${usedPrefix + command} \n${usedPrefix + command} Mi Pack | HRZ BOT`
+        text: `❌ *Responde a un sticker, foto o video.*\n\nEjemplos:\n${usedPrefix + command}\n${usedPrefix + command} Mi Pack | HRZ BOT\n${usedPrefix + command} HRZ BOT`
       }, { quoted: msg });
     }
 
-    // Nombre que va abajo del sticker
+    // Nombre de abajo - por defecto tu bot
     let packName = "HRZ BOT";
     let authorName = "HRZ BOT";
 
@@ -21,17 +30,18 @@ const handler = async (msg, { conn, text, usedPrefix, command }) => {
       const parts = text.split("|");
       if (parts[0]?.trim()) packName = parts[0].trim().slice(0, 30);
       if (parts[1]?.trim()) authorName = parts[1].trim().slice(0, 30);
+      else if (parts[0]?.trim()) authorName = parts[0].trim().slice(0, 30);
     }
 
     await conn.sendMessage(msg.key.remoteJid, { react: { text: "⏳", key: msg.key } });
 
-    // Baja el sticker original
+    // Baja el archivo original
     const fakeMsg = {
-      key: msg.message?.extendedTextMessage?.contextInfo?.stanzaId ? {
+      key: {
         remoteJid: msg.key.remoteJid,
-        id: msg.message.extendedTextMessage.contextInfo.stanzaId,
-        participant: msg.message.extendedTextMessage.contextInfo.participant
-      } : msg.key,
+        id: ctxInfo?.stanzaId || msg.key.id,
+        participant: ctxInfo?.participant || msg.key.participant
+      },
       message: quoted
     };
 
@@ -39,14 +49,25 @@ const handler = async (msg, { conn, text, usedPrefix, command }) => {
     try {
       buf = await conn.downloadMediaMessage(fakeMsg);
     } catch (e) {
-      // Intento 2 con wa
       const wa = conn.wa || global.wa;
-      const stream = await wa.downloadContentFromMessage(quoted.stickerMessage, "sticker");
+      const mediaMsg = quoted.stickerMessage || quoted.imageMessage || quoted.videoMessage;
+      const type = isSticker ? "sticker" : isImage ? "image" : "video";
+      const stream = await wa.downloadContentFromMessage(mediaMsg, type);
       buf = Buffer.alloc(0);
       for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
     }
 
-    if (!buf?.length) throw new Error("No se pudo bajar el sticker");
+    if (!buf?.length) throw new Error("No se pudo bajar el archivo");
+
+    // ✅ Aquí se cambia el nombre de abajo de verdad, se re-escribe el sticker
+    const sticker = new Sticker(buf, {
+      pack: packName,
+      author: authorName,
+      type: StickerTypes.FULL,
+      quality: 100
+    });
+
+    const stickerBuf = await sticker.toBuffer();
 
     const contextInfo = {
       isForwarded: true,
@@ -58,30 +79,22 @@ const handler = async (msg, { conn, text, usedPrefix, command }) => {
       }
     };
 
-    // ✅ Aquí está el truco: el nombre de abajo se cambia con sticker + pack
-    // En Baileys se manda así para que WhatsApp lo tome como sticker robado
     await conn.sendMessage(msg.key.remoteJid, {
-      sticker: buf,
-      contextInfo
-    }, { quoted: msg });
-
-    // Mensaje con el nombre nuevo para que veas que ya cambió
-    await conn.sendMessage(msg.key.remoteJid, {
-      text: `✅ *Sticker robado!*\n\n📦 Pack: \`${packName}\`\n👤 Autor: \`${authorName}\`\n\n> 🔓 Robado por: \`Hrz Bot\``,
+      sticker: stickerBuf,
       contextInfo
     }, { quoted: msg });
 
     await conn.sendMessage(msg.key.remoteJid, { react: { text: "✅", key: msg.key } });
 
   } catch (err) {
-    console.error("❌ Error en .robar:", err);
+    console.error("❌ Error en .wm:", err);
     await conn.sendMessage(msg.key.remoteJid, {
-      text: `❌ *No se pudo robar.*\nMotivo: ${err.message || err}`
+      text: `❌ *No se pudo cambiar el wm.*\nMotivo: ${err.message || err}\n\nSi dice "Cannot find module 'wa-sticker-formatter'", ve a la Console y pon:\n\`npm install wa-sticker-formatter\``
     }, { quoted: msg });
   }
 };
 
-handler.command = ["robar", "steal", "r", "rob"];
-handler.help = ["robar"];
+handler.command = ["wm", "watermark", "wmsticker"];
+handler.help = ["wm"];
 handler.tags = ["sticker"];
 export default handler;
